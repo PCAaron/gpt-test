@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Copy One Product Photo to Multiple SKU Filenames | SKU Fold</title>
+<meta name="description" content="Paste a CSV to make multiple named copies of product photos. Check each SKU and angle, keep leading zeros and download a ZIP with a manifest. Runs locally.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c2a27;background:#f7f7f2;font:15px/1.55 system-ui,sans-serif}main,header,footer{width:min(1120px,92%);margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:76px;border-bottom:1px solid #ced5d0}.logo{font-size:23px;letter-spacing:-1px;font-weight:780;display:flex;align-items:center;gap:10px}.logo svg{width:32px}.safe{color:#24604b;font-size:13px}.safe:before{content:'';display:inline-block;background:#36a16b;width:8px;height:8px;border-radius:50%;margin-right:7px}.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;padding:47px 0 38px;gap:32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.55vw,62px);letter-spacing:-.055em;line-height:1.05;font-weight:680;text-wrap:balance}h1 em{font-family:Georgia,serif;font-weight:400;color:#206348}p{color:#56645f}.hero p{max-width:565px;font-size:17px;margin:16px 0 20px}button,.btn,select{font:inherit;cursor:pointer;border:1px solid #c9d2cb;background:white;border-radius:8px;padding:10px 15px;color:#193c2f;font-weight:620;font-size:14px}button:hover,.btn:hover{background:#edf5ec}.solid,.solid:hover{color:white;background:#19573f;border-color:#19573f}.solid:hover{background:#103a2b}button:disabled{opacity:.48;cursor:default}.link{background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;padding:8px}.diagram{border:1px solid #c9d6c8;background:#e6eddf;border-radius:16px;padding:25px;display:grid;grid-template-columns:1fr auto 1.3fr;gap:13px;align-items:center;font:13px ui-monospace,monospace}.diagram b{font:600 11px system-ui;letter-spacing:.09em;text-transform:uppercase;color:#47654f;display:block;margin:0 0 9px}.diagram span{display:block;background:#fffefb;box-shadow:0 2px 3px #33493210;margin:5px 0;padding:9px;border-radius:5px;white-space:nowrap}.diagram strong{font-size:23px;color:#417255}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px}.panel{padding:24px;border-radius:15px;background:white;border:1px solid #d5dad4;min-width:0}h2{font-size:20px;font-weight:670;letter-spacing:-.6px}.sub{font-size:13px;margin:6px 0 13px}.drop{padding:20px 12px;border:1.5px dashed #aac0b1;background:#f7faf6;text-align:center;border-radius:10px;margin:17px 0 20px}.drop p{font-size:13px;margin-top:9px;overflow-wrap:anywhere}.drop.active{background:#e4efdd}.n{font:600 12px ui-monospace,monospace;color:#45745b;margin-right:8px}textarea{border:1px solid #cdd6cf;background:#fbfcfa;color:#192b23;border-radius:8px;width:100%;font:13px/1.85 ui-monospace,monospace;resize:vertical;padding:12px;min-height:132px;white-space:pre}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #d19037;outline-offset:3px}#summary{background:#f0f4ec;border-radius:8px;padding:13px;margin:16px 0;color:#345342;font-weight:600;font-size:14px}.box{height:220px;overflow:auto;border:1px solid #e0e4de;border-radius:8px;margin-bottom:16px}table{width:100%;text-align:left;border-collapse:collapse;font-size:13px}th,td{padding:9px 12px;border-bottom:1px solid #ebeee9;overflow-wrap:anywhere}th{position:sticky;top:0;background:#f7f8f5;font-weight:600;color:#52655c}td{font-family:ui-monospace,monospace}#empty{padding:46px 20px;text-align:center;color:#617167}#issues{color:#953c1f;background:#fff3eb;border-radius:6px;max-height:138px;overflow:auto;overflow-wrap:anywhere;font-size:14px}#issues:not(:empty){padding:12px;margin-bottom:14px}#download{width:100%;padding:13px}#status{font-size:13px;margin-top:9px}.help{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:36px 0}.help h3{font-size:16px;margin-bottom:8px}.help p,footer{font-size:14px}footer{padding:22px 0 32px;border-top:1px solid #ced5d0;color:#56645f}a{color:#21543c}code{overflow-wrap:anywhere}.hidden{display:none}#names{max-height:92px;overflow:auto;font:13px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}details{margin-bottom:16px;font-size:13px}summary{cursor:pointer}
+@media(max-width:850px){.grid,.hero,.help{grid-template-columns:1fr}.hero{gap:22px;padding:28px 0}.diagram{max-width:470px;padding:16px;gap:9px;font-size:12px}.panel{padding:17px}.help{gap:18px}.safe{font-size:12px}.logo{font-size:20px}.hero p{font-size:16px}.diagram span{padding:7px}.box{height:190px}header{height:64px}select{max-width:100%}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 9 19 2l15 7-17 8zM2 13l15 8 17-8v6l-17 8-15-8zM2 23l15 8 17-8v5l-17 8-15-8z" fill="#20583d"/></svg>SKU Fold</div><div class="safe">Local processing · No uploads</div></header>
+<main>
+<section class="hero"><div><h1>One product photo.<br><em>Multiple SKU filenames.</em></h1>
+<p>Turn a spreadsheet into named JPEG copies for every product code. Review the paths, then download a ZIP with a CSV manifest.</p>
+<button id="demo" class="solid">Try 2 photos × 4 SKUs</button> <a class="link" href="example.csv" download>Get sample CSV</a></div>
+<div class="diagram" aria-label="Example of one photo copied to four filenames"><div><b>Source</b><span>front.jpg</span></div><strong>→</strong><div><b>4 copies</b><span>0041_01.jpg</span><span>0042_01.jpg</span><span>0043_01.jpg</span><span>0044_01.jpg</span></div></div></section>
+<div class="grid">
+<section class="panel">
+<div class="line"><h2><span class="n">01</span>Source photos</h2><button id="reset" class="link">Clear all</button></div>
+<div class="drop" id="drop"><input id="photos" type="file" accept=".jpg,.jpeg" multiple hidden><button id="choose">Choose JPEGs</button><p id="files">or drop photos here to start</p></div>
+<details id="selected" hidden><summary>Selected filenames</summary><div id="names"></div></details>
+<div class="line"><h2><span class="n">02</span>SKU mapping</h2><input id="csv" type="file" accept=".csv,.tsv,.txt" hidden><button id="load" class="link">Import CSV</button></div>
+<p class="sub">Paste three columns with headers. Separate SKUs with <code>|</code> in the last column. Use the exact filename.</p>
+<textarea id="mapping" aria-label="Source, view and SKUs" spellcheck="false" placeholder="source,view,skus&#10;front.jpg,01,0041|0042&#10;back.jpg,02,0041|0042"></textarea>
+<p class="sub">UTF-8 CSV or tab-separated text · 500 copies · 128 MiB total after copying</p>
+</section>
+<section class="panel"><div class="line"><h2><span class="n">03</span>Delivery preview</h2>
+<select id="format" aria-label="Folder layout"><option value="sku">Folder per SKU</option><option value="flat">One flat folder</option></select></div>
+<div id="summary" aria-live="polite">Waiting for photos and mapping</div>
+<div id="issues" role="alert"></div>
+<div class="box"><table><thead><tr><th>Source</th><th>ZIP path</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Your delivery paths will appear here.<br>Use the example to explore a full batch.</p></div>
+<button class="solid" id="download" disabled>Download ZIP + manifest</button>
+<p id="status" role="status">Original files stay untouched. Check that each photo shows the right product and angle.</p>
+</section></div>
+<section class="help">
+<article><h3>How do I copy one photo to many SKUs?</h3><p>Enter <code>front.jpg,01,0041|0042</code> below the header. You get <code>0041_01.jpg</code> and <code>0042_01.jpg</code> with identical image bytes. Repeat for the next angle.</p></article>
+<article><h3>Will leading zeros survive?</h3><p>Yes, if they reach the tool. Format SKU and view columns as text before entering codes. Import the manifest as text, too. Lost digits cannot be inferred. Use letters A–Z, digits, hyphens and underscores, starting with a letter or digit.</p></article>
+<article><h3>What gets checked?</h3><p>Missing and unmapped photos, duplicate targets and unsafe names block export. The tool checks JPEG signatures but cannot verify image content or infer missing views. Existing EXIF data stays in copies.</p></article>
+</section>
+</main><footer><span>SKU Fold · Browser edition</span><span>No account · No tracking · No image conversion</span></footer>
+<script src="pack.js"></script><script src="ui.js"></script>
+</body></html>
